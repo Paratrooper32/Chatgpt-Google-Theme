@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>New Tab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Inter typeface -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Settings trigger, fixed to the corner like a system control -->
+  <button id="settingsBtn" class="icon-btn" aria-label="Open settings" title="Settings">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
+        stroke="currentColor" stroke-width="1.6"
+      />
+      <path
+        d="M19.4 13a7.97 7.97 0 0 0 .1-1 7.97 7.97 0 0 0-.1-1l2.1-1.6a.5.5 0 0 0 .1-.7l-2-3.4a.5.5 0 0 0-.6-.2l-2.5 1a8.1 8.1 0 0 0-1.7-1L14.4 2a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.7a8.1 8.1 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.4a.5.5 0 0 0 .1.7L4.5 11c-.1.3-.1.7-.1 1s0 .7.1 1l-2.1 1.6a.5.5 0 0 0-.1.7l2 3.4c.1.2.4.3.6.2l2.5-1c.5.4 1.1.8 1.7 1l.4 2.7c.1.2.3.4.5.4h4c.2 0 .4-.2.5-.4l.4-2.7c.6-.2 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.4a.5.5 0 0 0-.1-.7L19.4 13Z"
+        stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  <main class="page">
+    <!-- Search -->
+    <section class="search-wrap">
+      <form id="searchForm" class="search-form" autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search the web"
+          aria-label="Search the web"
+          spellcheck="false"
+        />
+      </form>
+    </section>
+
+    <!-- Shortcuts -->
+    <section class="shortcuts-wrap">
+      <div id="shortcutsGrid" class="shortcuts-grid"></div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsOverlay" class="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button id="closeSettings" class="icon-btn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Appearance -->
+        <div class="settings-section">
+          <h3>Appearance</h3>
+
+          <div class="settings-row">
+            <label for="bgColorInput">Background color</label>
+            <input type="color" id="bgColorInput" />
+          </div>
+
+          <div class="settings-row">
+            <label for="searchColorInput">Search bar color</label>
+            <input type="color" id="searchColorInput" />
+          </div>
+
+          <div class="settings-row">
+            <label for="accentColorInput">Text / accent color</label>
+            <input type="color" id="accentColorInput" />
+          </div>
+
+          <div class="settings-row column">
+            <label for="bgImageInput">Background image (optional)</label>
+            <input type="file" id="bgImageInput" accept="image/*" />
+            <button id="clearBgImage" class="link-btn">Remove image</button>
+          </div>
+        </div>
+
+        <!-- Shortcuts management -->
+        <div class="settings-section">
+          <h3>Shortcuts</h3>
+          <div id="shortcutList" class="shortcut-list"></div>
+
+          <form id="addShortcutForm" class="add-shortcut-form">
+            <input type="text" id="newShortcutName" placeholder="Name" required />
+            <input type="url" id="newShortcutUrl" placeholder="https://example.com" required />
+            <button type="submit" class="primary-btn">Add shortcut</button>
+          </form>
+        </div>
+
+        <div class="settings-section">
+          <button id="resetSettings" class="danger-btn">Reset to defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

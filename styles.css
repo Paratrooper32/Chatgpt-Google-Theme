@@ -1,0 +1,530 @@
+/* ==========================================================================
+   Root theme tokens
+   These are overwritten at runtime (in script.js) from saved localStorage
+   settings, so the whole page re-themes just by changing these variables.
+   ========================================================================== */
+:root {
+  --bg-color: #ffffff;        /* page background — white per spec */
+  --search-color: #16285f;    /* search bar navy */
+  --accent-color: #1a1a1a;    /* primary text / icon color (dark, for light bg) */
+  --accent-muted: rgba(26, 26, 26, 0.6);
+  --surface-color: rgba(0, 0, 0, 0.045);
+  --surface-hover: rgba(0, 0, 0, 0.08);
+  --shadow-color: rgba(0, 0, 0, 0.15);
+  --radius-search: 32px;
+  --radius-tile: 18px;
+  --font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --bg-image: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-stack);
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  color: var(--accent-color);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  padding: 24px;
+}
+
+/* ==========================================================================
+   Search
+   ========================================================================== */
+.search-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.search-form {
+  position: relative;
+  width: min(90vw, 560px);
+  display: flex;
+  align-items: center;
+  background-color: var(--search-color);
+  border-radius: var(--radius-search);
+  padding: 0 22px;
+  height: 58px;
+  box-shadow: 0 8px 28px var(--shadow-color);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.search-form:focus-within {
+  box-shadow: 0 10px 34px var(--shadow-color), 0 0 0 3px rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.search-icon {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.85);
+  margin-right: 14px;
+}
+
+#searchInput {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-stack);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+}
+
+#searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Shortcuts grid
+   ========================================================================== */
+.shortcuts-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: fadeInUp 0.7s ease 0.05s both;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 86px);
+  gap: 22px;
+  justify-content: center;
+  max-width: 720px;
+}
+
+.shortcut-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--accent-color);
+  cursor: pointer;
+  user-select: none;
+}
+
+.shortcut-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-tile);
+  background: var(--surface-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent-color);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.shortcut-tile:hover .shortcut-icon,
+.shortcut-tile:focus-visible .shortcut-icon {
+  transform: translateY(-4px) scale(1.04);
+  background: var(--surface-hover);
+  box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+.shortcut-icon img {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+}
+
+.shortcut-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-muted);
+  max-width: 84px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* "Add shortcut" tile */
+.shortcut-tile.add-tile .shortcut-icon {
+  background: transparent;
+  border: 1.5px dashed rgba(0, 0, 0, 0.22);
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--accent-muted);
+}
+
+.shortcut-tile.add-tile:hover .shortcut-icon {
+  border-color: rgba(0, 0, 0, 0.4);
+  background: var(--surface-hover);
+}
+
+/* Small delete "x" shown on hover over a shortcut */
+.shortcut-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e14b4b;
+  color: #fff;
+  border: none;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.shortcut-icon-wrap {
+  position: relative;
+}
+
+.shortcut-icon-wrap:hover .shortcut-remove {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   Settings trigger button (top-right, minimal, appears on hover of corner)
+   ========================================================================== */
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: var(--surface-color);
+  color: var(--accent-color);
+  transform: rotate(20deg);
+}
+
+#settingsBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+}
+
+#closeSettings:hover {
+  transform: none;
+}
+
+/* ==========================================================================
+   Settings modal
+   ========================================================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 100;
+}
+
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  width: min(92vw, 460px);
+  max-height: 84vh;
+  overflow-y: auto;
+  background: #1f2140;
+  color: #f5f6fa;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transform: translateY(14px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.overlay.open .modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.modal-body {
+  padding: 20px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.settings-section h3 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 14px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.settings-row.column {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.settings-row label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.settings-row input[type="color"] {
+  width: 42px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.settings-row input[type="file"] {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 8px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #8fb2ff;
+  font-size: 12.5px;
+  cursor: pointer;
+  margin-top: 8px;
+  padding: 0;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Shortcut list rows inside settings */
+.shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.shortcut-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+}
+
+.shortcut-list-item .sl-info {
+  overflow: hidden;
+}
+
+.shortcut-list-item .sl-name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shortcut-list-item .sl-url {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.shortcut-list-item button {
+  background: none;
+  border: none;
+  color: #e08a8a;
+  cursor: pointer;
+  font-size: 12.5px;
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+
+.shortcut-list-item button:hover {
+  color: #ff6b6b;
+}
+
+/* Add shortcut form */
+.add-shortcut-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-shortcut-form input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  color: #fff;
+  font-family: var(--font-stack);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.add-shortcut-form input:focus {
+  border-color: #8fb2ff;
+}
+
+.primary-btn {
+  background: #3a5ee8;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  font-family: var(--font-stack);
+}
+
+.primary-btn:hover {
+  background: #4d6df0;
+  transform: translateY(-1px);
+}
+
+.danger-btn {
+  width: 100%;
+  background: rgba(225, 75, 75, 0.12);
+  color: #ff8a8a;
+  border: 1px solid rgba(225, 75, 75, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: var(--font-stack);
+}
+
+.danger-btn:hover {
+  background: rgba(225, 75, 75, 0.2);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 480px) {
+  .search-form {
+    height: 52px;
+    padding: 0 18px;
+  }
+
+  #searchInput {
+    font-size: 15.5px;
+  }
+
+  .shortcuts-grid {
+    grid-template-columns: repeat(auto-fit, 72px);
+    gap: 16px;
+  }
+
+  .shortcut-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .modal {
+    width: 94vw;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
